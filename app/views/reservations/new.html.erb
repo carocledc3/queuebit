@@ -2,10 +2,14 @@
 
 <h1>New reservation</h1>
 
-<%= render "form", reservation: @reservation %>
+<%= render "form", reservation: @reservation, locals: {event_id: params[:event_id]} %>
 
 <br>
 
 <div>
-  <%= link_to "Back to reservations", reservations_path %>
+  <% if params[:from_event] and params[:event_id].present? %>
+    <%= link_to "Back to event", event_path(params[:event_id]) %>
+  <% else %>
+    <%= link_to "Back to reservations", reservations_path %>
+  <% end %>
 </div>

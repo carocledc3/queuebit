@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@notus.sh/cocooned": "^3.0.1",
+    "@stimulus-components/rails-nested-form": "^5.0.0"
+  }
+}

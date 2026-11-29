@@ -1,14 +1,28 @@
 <%= render template: 'layouts/inside', locals: {noncolumn: true} %>
 <div class="w-5xl flex flex-row justify-center items-center mx-auto gap-2">
-    <div class="home-container flex flex-row gap-4 -my-4 w-full">
+    <div class="home-container flex flex-row gap-4 -mt-4 mb-8 w-full">
         <div class="home-content events-list-cont w-5/8">
-            <div class="events-title-cont">
                 <h1>Events</h1>
-                <div class="dash-events-sort field grow">
-                    <%= label_tag :sort, "Sort", class: "label" %>
-                    <%= select_tag :dash_events_sort_value, options_for_select([["Name", "event_name"], ["Organisation", "event_org"], ["Event Date", "event_date"]]) %>
+                <div class="add-button-row">
+                    <%= link_to "Add Event", new_event_path, class: "btn btn-primary" %>
+                    <%= link_to "Add Reservation", new_reservation_path, class: "btn btn-primary" %>
                 </div>
-                <%= link_to "Add Event", new_event_path, class: "btn btn-primary" %>
+
+            <div class="events-filters-cont">
+                    <%= link_to dashboard_path(column: "id", direction: direction) , class: "btn btn-neutral btn-soft" do %>
+                        <span class='material-symbols-outlined'><%= filter_arrow("id") %></span>
+                        Sort ID
+                    <% end %>
+                    <%= link_to dashboard_path(column: "name", direction: direction) , class: "btn btn-neutral btn-soft" do %>
+                        <span class='material-symbols-outlined'><%= filter_arrow("name") %></span>
+                        Sort Event Name
+                    <% end %>
+                    <%= link_to dashboard_path(filter_column: "approved", filter_value: approved_toggle) , class: "btn btn-neutral btn-soft" do %>
+                        <span class='material-symbols-outlined'><%= approved_checkbox %></span>
+                        Filter Status
+                    <% end %>
+                    <%= link_to "Clear Filters", dashboard_path, class: "btn btn-neutral clear-filters-button"%>
+                
             </div>
             <div class="dash-events-list w-full">
                 <% @events.each do |event| %>
@@ -21,7 +35,16 @@
                             </div>
                             <div class="event-entry-second-row">
                                 <%= content_tag :span, event.organisation.abbreviation, class: "dash-event-name" %> • 
-                                <%= content_tag :span, event.start_date.strftime("%e %b"), class: "dash-event-name" %>
+                                <%= content_tag :span, "#{event.start_date.to_fs(:day_month)} to #{event.end_date.to_fs(:day_month)}", class: "dash-event-name" %> • 
+                                <% if event.approved? %>
+                          <span class="approved">
+                            <span class="material-symbols-outlined">check_box</span> Approved
+                          </span>
+                        <% else %>
+                        <span class="pending">
+                          <span class="material-symbols-outlined">hourglass</span> Pending
+                        </span>
+                        <% end %>
                             </div>
                         </div>
                         <%= link_to "Show", event_path(event.id, from_dash: true), class: "btn btn-neutral" %>
@@ -29,13 +52,14 @@
                     </div>
                 <% end %>
             </div>
+
             <div class="pagination_cont">
                 <%= will_paginate @events, :inner_window => 1, :outer_window => 0 %>
             </div>
         </div>
 
-        <div class="home-content analytics-preview-cont w-3/8">
+        <div class="home-content analytics-preview-cont w-3/8 h-fit">
             <h1>Analytics</h1>
-            
+        </div>
     </div>
 </div>

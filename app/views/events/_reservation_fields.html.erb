@@ -1,3 +1,4 @@
+<%# <div class="testform nested-form-wrapper" data-new-record="<%= f.object.new_record? %>
 <%= cocooned_item do %>
 <div class="testform">
       <div>
@@ -20,8 +21,11 @@
         <%= f.collection_select :room_id, Room.where.not(room_type_id: 16).or(Room.where.not(room_type_id: 15)), :id, :name %>
       </div>
 
-      <button type="button" data-action="nested-form#remove">Remove reservation</button>
-      <%= f.hidden_field :_destroy %>
+      <div>
+        <%= f.label :approved, style: "display: block" %>
+        <%= f.check_box :approved %>
+      </div>
 
+      <%= cocooned_remove_item_link 'Remove', f %>
 </div>
 <% end %>

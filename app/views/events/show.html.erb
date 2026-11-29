@@ -1,14 +1,61 @@
-<%= render template: 'layouts/inside' %>
-<p style="color: green"><%= notice %></p>
+<%= render template: 'layouts/inside', locals: {noncolumn: true} %>
+<div class="w-5xl flex flex-col justify-center items-center mx-auto gap-2">
+  <div class="show-header">
+      <span class="label">Showing Event</span>
+      <h1 class="title"><%= @event.name %></h1>
 
-<%= render @event %>
-
+  </div>
+    <div class="home-container flex flex-row gap-4 -mt-4 mb-8 w-full">
+        <div class="home-content events-list-cont w-5/8">
 <div>
-  <% if @event.sarf.attached? %>
-    <%= link_to "View Attached SARF", rails_blob_path(@event.sarf), target: "_blank" %>
-  <% end %>
-  <%= link_to "Edit this event", edit_event_path(@event) %>
+  <h1>Information</h1>
+  <%= render "pingas", event: @event %>
+  
+
+  <div class="record-buttons-cont">
+    
+    <%= link_to "Edit this event", edit_event_path(@event, from_dash: params[:from_dash]), class: "btn btn-neutral" %>
   <%= link_to :from_dash ? "Back to Dashboard" : (:from_records ? "Back to Dashboards" : "Back to Events"),
-              :from_dash ? dashboard_path : (:from_records ? records_path : events_path) %>
-  <%= button_to "Destroy this event", @event, method: :delete, class: "btn btn-error" %>
+  :from_dash ? dashboard_path : (:from_records ? records_path : events_path), class: "btn btn-neutral" %>
+  <%= button_to "Delete event", @event, method: :delete, class: "delete-button" %>
+  </div>
+  
 </div>
+
+
+
+        </div>
+
+<div class="home-content events-list-cont w-3/8">
+  <h1>Reservations</h1>
+    <div class="event-resv-list">
+      <% unless @event.reservations.empty? %>
+        <% @event.reservations.each do |resv| %>
+          <div class="resv-list-item">
+            <div class="resv-info">
+              <%= content_tag :b, resv.name %>
+              <%= content_tag :span, resv.room.name %>
+              <span class="resv-date">
+                <%= content_tag :span, "From", class: "opacity-75" %>
+                <%= content_tag :span, resv.reservation_start.strftime("%a., %e %b %Y, %H:%M") %>
+              </span>
+              <span class="resv-date">
+                <%= content_tag :span, "To", class: "opacity-75" %>
+                <%= content_tag :span, resv.reservation_end.strftime("%a., %e %b %Y, %H:%M") %>
+              </span>
+            </div>
+            <%= link_to "Edit", edit_reservation_path(resv.id, from_event: true, event_id: @event.id), class: "btn btn-neutral w-fit" %>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="empty-list">
+          No reservations for this event
+        </div>
+      <% end %>
+    </div>
+  <%= link_to "New reservation", new_reservation_path(from_event: true, event_id: @event.id), class: "btn btn-accent" %>
+</div>
+      </div>
+</div>
+
+

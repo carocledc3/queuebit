@@ -8,42 +8,49 @@
         <% end %>
     </div>
   <% end %>
-<div class="testform">
-  <div>
+<div class="reservation_form">
+  <div class="field fieldset">
     <%= form.label :name, style: "display: block" %>
-    <%= form.text_field :name %>
+    <%= form.text_field :name, class: "input" %>
   </div>
 
 
-  <div>
+  <div class="field fieldset">
     <%= form.label :reservation_start, style: "display: block" %>
-    <%= form.datetime_field :reservation_start %>
+    <%= form.datetime_field :reservation_start, class: "input" %>
   </div>
 
-  <div>
+  <div class="field fieldset">
     <%= form.label :reservation_end, style: "display: block" %>
-    <%= form.datetime_field :reservation_end %>
+    <%= form.datetime_field :reservation_end, class: "input" %>
   </div>
 
-  <div>
+  <div class="field fieldset">
     <%= form.label :room_id, style: "display: block" %>
-    <%= form.collection_select :room_id, Room.where.not(room_type_id: 16).or(Room.where.not(room_type_id: 15)), :id, :name %>
+    <div class="select">
+      <%= form.collection_select :room_id, Room.where.not(room_type_id: 16).or(Room.where.not(room_type_id: 15)), :id, :name %>
+    </div>
+    
   </div>
 
-  <div>
+  <div class="field fieldset">
     <%= form.label :event_id, style: "display: block" %>
-    <%= form.collection_select :event_id, Event.all, :id, :name %>
+    <div class="select">
+    <%= form.collection_select :event_id, Event.all, :id, :name, selected: params[:event_id], class: "select" %>
+    </div>
   </div>
 
-  <div>
+  <div class="field fieldset">
     <%= form.label :approved, style: "display: block" %>
-    <%= form.checkbox :approved %>
+    <%= form.checkbox :approved, class: "approval_checkbox" %>
   </div>
 
   
   </div>
   
-  <div>
+  <div class="submit-cont">
+    <div class="btn btn-success w-full">
     <%= form.submit %>
+    </div>
   </div>
 <% end %>

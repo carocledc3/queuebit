@@ -3,6 +3,11 @@ class NoConflicts < ActiveModel::Validator
       unless record.room.reservations.empty?
         record.room.reservations.each do |rt|
         if record == rt; break; end
+        puts "#{record.reservation_start} to #{record.reservation_end}"
+        puts "COMPARING WITH"
+        puts "#{rt.reservation_start} to #{rt.reservation_end}"
+        puts (rt.reservation_end > record.reservation_start)
+        puts (rt.reservation_start < record.reservation_end)
         if rt.reservation_end > record.reservation_start or rt.reservation_start < record.reservation_end
             record.errors.add(:reservation_start, message: "Reservation conflicts with reservation of #{rt.event.name}")
             break

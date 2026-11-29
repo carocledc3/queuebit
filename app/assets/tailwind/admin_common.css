@@ -5,3 +5,145 @@
 #admin-nav .navlink {
     @apply link font-bold hover:bg-primary/50 border-transparent hover:border-primary/50 hover:border px-2 rounded-sm transition
 }
+
+.pending { @apply text-warning }
+.approved { @apply text-success }
+.pending .material-symbols-outlined, .pending-block .material-symbols-outlined, .approved .material-symbols-outlined, .approved-block .material-symbols-outlined {
+    @apply translate-y-0.5
+}
+
+.dash-events-list {
+    @apply list
+}
+
+.dash-event-number {
+    @apply text-xl font-thin opacity-50 tabular-nums w-max
+}
+
+.dash-event-entry {
+    @apply items-center flex flex-row py-1
+}
+
+.dash-event-info, .resv-info {
+    @apply justify-center flex flex-col grow gap-0
+}
+
+.dash-sarf {
+    @apply text-base-content/50
+}
+
+.events-filters-cont {
+    @apply grid grid-cols-3 gap-4
+}
+
+#dash_events_sort_value, #dash_events_approval_value {
+    @apply select w-fit text-[0.8em] h-[2em]
+}
+
+.label {
+    @apply text-[0.8em] opacity-75
+}
+
+.dash-events-sort {
+    @apply flex flex-col gap-0
+}
+
+.pagination {
+    @apply join
+}
+
+.pagination *:not(span):not(.previous_page):not(.next_page) {
+    @apply btn btn-soft btn-neutral px-2
+}
+
+.pagination span {
+    @apply btn btn-soft btn-neutral px-2
+}
+
+.pagination .current {
+    @apply btn btn-primary
+}
+
+.pagination .previous_page, .pagination .next_page {
+    @apply btn-primary btn px-2
+}
+
+.pagination_cont {
+    @apply w-full flex flex-row justify-center
+}
+
+.add-button-row {
+    @apply grid-cols-2 grid gap-4
+}
+
+.add-button-row * {
+    @apply w-full
+}
+
+.clear-filters-button {
+    @apply col-span-full
+}
+
+.record-buttons-cont {
+    @apply grid grid-cols-3 gap-4
+}
+
+.edit-buttons-cont {
+    @apply grid grid-cols-2 gap-4
+}
+
+.submit-cont {
+    @apply w-full
+}
+
+.button_to .delete-button {
+    @apply btn btn-error w-full
+}
+
+.show-header {
+    @apply mb-6 w-full flex flex-col gap-1
+}
+
+.title {
+    @apply text-4xl
+}
+
+.event-resv-list {
+    @apply list
+}
+
+.empty-list {
+    @apply italic text-base-content/50
+}
+
+.info-field {
+    @apply flex flex-col gap-0 my-4
+}
+
+.status-block {
+    @apply my-1 py-1 px-4 text-center w-fit
+}
+
+.approved-block {
+ @apply bg-success/20 text-success rounded-sm border border-success/10
+}
+
+.pending-block {
+ @apply bg-warning/20 text-warning rounded-sm border border-warning/10
+}
+
+.resv-list-item {
+    @apply flex flex-row items-center py-2 gap-2 border-t border-base-content/10
+}
+
+.resv-list-item:last-child {
+    @apply border-b border-base-content/10
+}
+
+.resv-date {
+    @apply text-[0.8em]
+}
+
+.approval_checkbox {
+    @apply toggle toggle-warning checked:toggle-success
+}

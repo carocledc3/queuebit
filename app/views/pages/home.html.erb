@@ -18,7 +18,7 @@
         <div class="room-changer-option" id="room-selector">
             <%= form.label "Room", style: "display: block", class: "label" %>
             <div class="select">
-                <%= form.collection_select "selected_id", Room.where.not(room_type_id: 16).or(Room.where.not(room_type_id: 15)), :id, :name, :onChange => tabarnak%>
+                <%= form.collection_select "selected_id", Room.where.not(room_type_id: 16).or(Room.where.not(room_type_id: 15)), :id, :name, onchange: 'this.form.submit()' %>
             </div>
         </div>
         <div class="room-changer-option" id="org'-selector">

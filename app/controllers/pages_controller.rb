@@ -8,7 +8,11 @@ class PagesController < ApplicationController
   def about; end
   def sarf_help; end
   def admin_dash
-    @events = Event.paginate(page: params[:page], per_page: 10)
+    @events = Event.order("#{params[:column]} #{params[:direction]}").where( 
+      if params[:filter_column].present?
+        {"#{params[ :filter_column ]}": params[:filter_value]}
+      end
+    ).paginate(page: params[:page], per_page: 10)
   end
   def records_dash; end
   def tabarnak

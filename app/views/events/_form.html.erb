@@ -1,9 +1,7 @@
-
-          <%= form_with model: event do |form| %>
+<%= form_for(@event) do |form| %>
   <% if event.errors.any? %>
     <div class="text-warning">
       <div class="text-xl"><%= pluralize(event.errors.count, "error") %> prohibited this event from being saved:</div>
-
       <ul>
         <% event.errors.each do |error| %>
           <li><%= error.full_message %></li>
@@ -58,12 +56,7 @@
   </div>
 
   <%# NESTED FORM BELOW %>
-  <%= cocooned_container do %>
-    <%= form.fields_for :reservations do |resv_form| %>
-      <%= render "reservation_fields", f: resv_form %>
-    <% end %>
-    <%= cocooned_add_item_button 'Add a reservation', form, :reservations %>
-  <% end %>
+    
 <%# END NESTED FORM %>
 
   <div>

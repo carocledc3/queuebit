@@ -1,12 +1,18 @@
-<% content_for :title, "Editing reservation" %>
+<%= render template: 'layouts/inside', locals: {noncolumn: true} %>
+<div class="w-fit flex flex-col justify-center items-center mx-auto gap-2">
+  <div class="show-header">
+      <span class="label">Editing Reservation</span>
+      <h1 class="title"><%= @reservation.name %></h1>
+      <span class="subtitle">For <%= content_tag :b, @reservation.event.name %></span>
 
-<h1>Editing reservation</h1>
-
+  </div>
+    <div class="home-container flex flex-row gap-4 -mt-4 mb-8">
+        <div class="home-content events-list-cont"><% content_for :title, "Editing reservation" %>
 <%= render "form", reservation: @reservation %>
-
-<br>
-
-<div>
-  <%= link_to "Show this reservation", @reservation %> |
-  <%= link_to "Back to reservations", reservations_path %>
+<div class="edit--buttons-cont grid-cols-2">
+  <%= link_to "Show this reservation", @reservation, class: "btn btn-neutral" %>
+  <%= link_to "Back to reservations", reservations_path, class: "btn btn-neutral" %>
+</div>
+</div>
+</div>
 </div>
