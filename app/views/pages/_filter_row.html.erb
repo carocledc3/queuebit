@@ -1,0 +1,12 @@
+<div class="records-filters-cont">
+    <span class="label">Filters</span>
+        <%= link_to records_path(column: "id", direction: direction) , class: "btn btn-neutral btn-soft" do %>
+            <span class='material-symbols-outlined'><%= filter_arrow("id") %></span>
+            Sort ID
+        <% end %>
+        <%= link_to records_path(column: "name", direction: direction) , class: "btn btn-neutral btn-soft" do %>
+            <span class='material-symbols-outlined'><%= filter_arrow("name") %></span>
+            Sort Name
+        <% end %>
+        <%= link_to "Clear Filters", records_path, class: "btn btn-neutral clear-filters-button"%>
+</div>

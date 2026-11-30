@@ -1,12 +1,2 @@
-<% content_for :title, "Editing room type" %>
-
-<h1>Editing room type</h1>
-
-<%= render "form", room_type: @room_type %>
-
-<br>
-
-<div>
-  <%= link_to "Show this room type", @room_type %> |
-  <%= link_to "Back to room types", room_types_path %>
-</div>
+<%= render template: 'layouts/inside', locals: {noncolumn: true} %>
+<%= render template: 'layouts/edit_menu', locals: {model: @room_type} %>

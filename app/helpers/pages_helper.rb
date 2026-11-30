@@ -1,25 +1,45 @@
 module PagesHelper
   def direction
-    params[:direction] == "asc" ? "desc" : "asc"
+    if params[:direction] == "asc"
+      "desc"
+    elsif params[:direction] == "desc"
+      nil
+    else
+      "asc"
+    end
   end
 
   def filter_arrow(column)
     if params[:column] == column
-      params[:direction] == "asc" ? "arrow_upward" : "arrow_downward"
+      if params[:direction] == "asc"
+        "arrow_upward"
+      elsif params[:direction] == "desc"
+        "arrow_downward"
+      else
+        "check_indeterminate_small"
+      end
     else
-      "check_box_outline_blank"
+      "check_indeterminate_small"
     end
   end
 
   def approved_toggle
     if params[:filter_value].in? [ true, "true" ]
       false
+    elsif params[:filter_value].in? [ false, "false" ]
+      [ true, false ]
     else
       true
     end
   end
 
   def approved_checkbox
-    (params[:filter_value].in? [ true, "true" ]) ? "check_box" : "check_box_outline_blank"
+    if params[:filter_value].in? [ true, "true" ]
+      "check"
+    elsif params[:filter_value].in? [ false, "false" ]
+      "close"
+    else
+      "check_indeterminate_small"
+    end
   end
 end

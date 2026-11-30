@@ -1,0 +1,22 @@
+.records-content {
+    @apply bg-base-100 border-base-content/10 p-6
+}
+
+.records-list {
+    @apply overflow-y-scroll h-128
+}
+
+.records-filters-cont { 
+    @apply border-b border-base-content/10 pb-4
+}
+.records-list-row {
+    @apply py-2
+}
+
+.records-header-cont {
+    @apply grid grid-cols-4 gap-4
+}
+
+.records-header-cont h1 {
+    @apply col-span-3
+}

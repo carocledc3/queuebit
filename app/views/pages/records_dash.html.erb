@@ -1,13 +1,137 @@
 <%= render template: 'layouts/inside' %>
-<a href="/buildings"><button class="btn btn-neutral"><span class="material-symbols-outlined">apartment</span> Buildings</button></a>
-<a href="/departments"><button class="btn btn-neutral"><span class="material-symbols-outlined">business_center</span> Departments</button></a>
-<a href="/employees"><button class="btn btn-neutral"><span class="material-symbols-outlined">person_apron</span> Employees</button></a>
-<a href="/event_types"><button class="btn btn-neutral"><span class="material-symbols-outlined">event_seat</span> Event Types</button></a>
-<a href="/events"><button class="btn btn-neutral"><span class="material-symbols-outlined">event</span> Events</button></a>
-<a href="/organisations"><button class="btn btn-neutral"><span class="material-symbols-outlined">family_group</span> Organisations</button></a>
-<a href="/reservations"><button class="btn btn-neutral"><span class="material-symbols-outlined">confirmation_number</span> Reservations</button></a>
-<a href="/room_types"><button class="btn btn-neutral"><span class="material-symbols-outlined">room_preferences</span> Room Types</button></a>
-<a href="/rooms"><button class="btn btn-neutral"><span class="material-symbols-outlined">meeting_room</span> Rooms</button></a>
-<%# button_to "Log out", session_path, method: :delete if authenticated?, {class: "btn btn-accent"}%>
-<%= button_to "Log out", logout_path, method: :get, class: "btn btn-accent" %>
+<div class="w-6xl flex flex-col justify-center items-center mx-auto gap-2">
+    <div class="home-container flex flex-col gap-4 -mt-4 mb-8 w-full">
+            <h1>Internal Records Dashboard</h1>
+        <div class="home-content events-list-cont w-full overflow-x-scroll">
 
+<div class="tabs tabs-border records-container" role="tablist">
+    <label class="tab">
+        <input type="radio" id="buildings_button" name="my_tabs_4" onclick="handleClick(this);"/>
+        <span class="material-symbols-outlined">apartment</span> Buildings
+    </label>
+    <div class="tab-content records-content">
+        <div class="records-header-cont">
+            <h1>Buildings</h1>
+            <%= link_to "New Building", new_building_path, class: "btn btn-accent add-item-button"%>
+        </div>
+        <%= render "filter_row" %>
+        <%= render partial:"records_list", locals: {model: @buildings} %>
+    </div>
+
+    <label class="tab">
+        <input type="radio" id="departments_button" name="my_tabs_4" onclick="handleClick(this);" />
+        <span class="material-symbols-outlined">business_center</span> Departments
+    </label>
+    <div class="tab-content records-content">
+        <div class="records-header-cont">
+            <h1>Departments</h1>
+            <%= link_to "New Department", new_department_path, class: "btn btn-accent add-item-button"%>
+        </div>
+        <%= render "filter_row" %>
+        <%= render partial:"records_list", locals: {model: @departments} %>
+
+    </div>
+
+    <label class="tab">
+        <input type="radio" id="employees_button" name="my_tabs_4" onclick="handleClick(this);" />
+        <span class="material-symbols-outlined">person_apron</span> Employees
+    </label>
+    <div class="tab-content records-content">
+        <div class="records-header-cont">
+            <h1>Employees</h1>
+            <%= link_to "New Employee", new_employee_path, class: "btn btn-accent add-item-button"%>
+        </div>
+        <%= render "filter_row" %>
+        <%= render partial:"records_list", locals: {model: @employees} %>
+        
+    </div>
+
+    <label class="tab">
+        <input type="radio" id="event_types_button" name="my_tabs_4" onclick="handleClick(this);" />
+        <span class="material-symbols-outlined">event_seat</span> Event Types
+    </label>
+    <div class="tab-content records-content">
+        <div class="records-header-cont">
+            <h1>Event Types</h1>
+            <%= link_to "New Event Type", new_event_type_path, class: "btn btn-accent add-item-button"%>
+        </div>
+        <%= render "filter_row" %>
+        <%= render partial:"records_list", locals: {model: @event_types} %>
+        
+    </div>
+
+
+    <label class="tab">
+        <input type="radio" id="organisations_button" name="my_tabs_4" onclick="handleClick(this);" />
+        <span class="material-symbols-outlined">family_group</span> Organisations
+    </label>
+    <div class="tab-content records-content">
+        <div class="records-header-cont">
+            <h1>Organisations</h1>
+            <%= link_to "New Organisation", new_organisation_path, class: "btn btn-accent add-item-button"%>
+        </div>
+        <%= render "filter_row" %>
+        <%= render partial:"records_list", locals: {model: @organisations} %>
+        
+    </div>
+
+    <label class="tab">
+        <input type="radio" id="reservations_button" name="my_tabs_4" onclick="handleClick(this);" />
+        <span class="material-symbols-outlined">confirmation_number</span> Reservations
+    </label>
+    <div class="tab-content records-content">
+        <div class="records-header-cont">
+            <h1>Reservations</h1>
+            <%= link_to "New Reservation", new_reservation_path, class: "btn btn-accent add-item-button"%>
+        </div>
+        <%= render "filter_row" %>
+        <%= render partial:"records_list", locals: {model: @reservations} %>
+        
+    </div>
+
+    <label class="tab">
+        <input type="radio" id="room_types_button" name="my_tabs_4" onclick="handleClick(this);" />
+        <span class="material-symbols-outlined">room_preferences</span> Room Types
+    </label>
+    <div class="tab-content records-content">
+        <div class="records-header-cont">
+            <h1>Room Types</h1>
+            <%= link_to "New Room Type", new_room_type_path, class: "btn btn-accent add-item-button"%>
+        </div>
+        <%= render "filter_row" %>
+        <%= render partial:"records_list", locals: {model: @room_types} %>
+        
+    </div>
+
+    <label class="tab">
+        <input type="radio" id="rooms_button" name="my_tabs_4" onclick="handleClick(this);" />
+        <span class="material-symbols-outlined">meeting_room</span> Rooms
+    </label>
+    <div class="tab-content records-content">
+        <div class="records-header-cont">
+            <h1>Rooms</h1>
+            <%= link_to "New Room", new_room_path, class: "btn btn-accent add-item-button"%>
+        </div>
+        <%= render "filter_row" %>
+        <%= render partial:"records_list", locals: {model: @rooms} %>
+
+        
+    </div>
+
+
+</div>
+<%# button_to "Log out", session_path, method: :delete if authenticated?, {class: "btn btn-accent"}%>
+<%#= button_to "Log out", logout_path, method: :get, class: "btn btn-accent" %>
+</div>
+</div>
+</div>
+
+<script>
+    var data = localStorage.getItem('currentTab');
+    document.getElementById(data).checked = true;
+
+    function handleClick(myRadio) {
+        var radioButtonID = myRadio.id.toString() ;
+        localStorage.setItem("currentTab",radioButtonID);
+    }
+</script>

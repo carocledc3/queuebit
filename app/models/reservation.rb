@@ -20,6 +20,7 @@ end
 class Reservation < ApplicationRecord
   belongs_to :event
   belongs_to :room
+  has_one :organisation, through: :event
   validates :reservation_start, :reservation_end, presence: true
   validates :reservation_end, comparison: { greater_than: :reservation_start }
   validates_with NoConflicts

@@ -3,7 +3,7 @@
 }
 
 #admin-nav .navlink {
-    @apply link font-bold hover:bg-primary/50 border-transparent hover:border-primary/50 hover:border px-2 rounded-sm transition
+    @apply link font-bold hover:bg-accent/50 border-transparent hover:border-accent/50 hover:border px-2 rounded-sm transition
 }
 
 .pending { @apply text-warning }
@@ -36,12 +36,16 @@
     @apply grid grid-cols-3 gap-4
 }
 
+.records-filters-cont {
+    @apply grid grid-cols-4 gap-4
+}
+
 #dash_events_sort_value, #dash_events_approval_value {
     @apply select w-fit text-[0.8em] h-[2em]
 }
 
 .label {
-    @apply text-[0.8em] opacity-75
+    @apply text-[1em] opacity-75
 }
 
 .dash-events-sort {
@@ -61,11 +65,11 @@
 }
 
 .pagination .current {
-    @apply btn btn-primary
+    @apply btn btn-accent
 }
 
 .pagination .previous_page, .pagination .next_page {
-    @apply btn-primary btn px-2
+    @apply btn-accent btn px-2
 }
 
 .pagination_cont {
@@ -73,23 +77,27 @@
 }
 
 .add-button-row {
-    @apply grid-cols-2 grid gap-4
+    @apply grid-cols-2 grid h-full
 }
 
 .add-button-row * {
-    @apply w-full
+    @apply w-full h-full
 }
 
-.clear-filters-button {
+/* .clear-filters-button {
     @apply col-span-full
-}
+} */
 
 .record-buttons-cont {
     @apply grid grid-cols-3 gap-4
 }
 
 .edit-buttons-cont {
-    @apply grid grid-cols-2 gap-4
+    @apply grid gap-4 w-full
+}
+
+.edit-buttons-cont * {
+    @apply w-full
 }
 
 .submit-cont {
@@ -125,11 +133,11 @@
 }
 
 .approved-block {
- @apply bg-success/20 text-success rounded-sm border border-success/10
+ @apply bg-success/20 text-success rounded-sm border border-base-content/10
 }
 
 .pending-block {
- @apply bg-warning/20 text-warning rounded-sm border border-warning/10
+ @apply bg-warning/20 text-warning rounded-sm border border-base-content/10
 }
 
 .resv-list-item {
@@ -146,4 +154,12 @@
 
 .approval_checkbox {
     @apply toggle toggle-warning checked:toggle-success
+}
+
+.analytics-item {
+    @apply flex flex-row items-center
+}
+
+.analytics-title {
+    @apply text-lg
 }

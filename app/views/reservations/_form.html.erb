@@ -2,7 +2,7 @@
 <%= form_with(model: reservation) do |form| %>
 
   <% if reservation.errors.any? %>
-    <div style="color: red">
+    <div class="text-error">
         <% reservation.errors.each do |error| %>
           <p><%= error.message %></p>
         <% end %>
@@ -48,8 +48,8 @@
   
   </div>
   
-  <div class="submit-cont">
-    <div class="btn btn-success w-full">
+  <div class="submit-cont flex justify-end">
+    <div class="btn btn-accent w-fit">
     <%= form.submit %>
     </div>
   </div>

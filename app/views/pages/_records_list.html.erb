@@ -1,0 +1,105 @@
+
+
+<div class="records-list list">
+    <% model.each do |model_item| %>
+        <% def edit_model_path(model, item_id) %>
+            <% case model %>
+                <% when @buildings %>
+                    <% edit_building_path(item_id, from_records: true) %>
+                <% when @departments %>
+                    <% edit_department_path(item_id, from_records: true) %>
+                <% when @employees %>
+                    <% edit_employee_path(item_id, from_records: true) %>
+                <% when @event_types %>
+                    <% edit_event_type_path(item_id, from_records: true) %>
+                <% when @organisations %>
+                    <% edit_organisation_path(item_id, from_records: true) %>
+                <% when @reservations %>
+                    <% edit_reservation_path(item_id, from_records: true) %>
+                <% when @room_types %>
+                    <% edit_room_type_path(item_id, from_records: true) %>
+                <% when @rooms %>
+                    <% edit_room_path(item_id, from_records: true) %>
+            <% end %>
+        <% end %>
+
+
+        <div class="records-list-row list-row flex flex-row items-center">
+            <%= content_tag :span, "%04d" % model_item.id , class: "w-16 font-light text-xl text-base-content/50" %>
+            <%= content_tag :span ,class:"w-6/10 flex flex-col truncate" do %>
+                <%= content_tag :span, model_item.name, class: "font-bold text-lg truncate" %>
+                <%= content_tag :span, class: "label text-md" do %>
+                    <% case model %>
+                        <% when @buildings %>
+                            <%= content_tag :span, "#{model_item.letter} Building" %> • <%= content_tag :span, "Rooms: #{model_item.rooms.count}" %>
+                        <% when @departments %>
+                            <div class="inline border border-base-primary/10 w-4 h-4" style="background-color: <%= model_item.colour %>" >  </div>
+                            <%= content_tag :span, "Department" %> • 
+                                <%= content_tag :span do %>
+                                Located at: <%= link_to(model_item.room.name, room_path(model_item.room), class: "link")%>
+                                <% end %>
+                        <% when @employees %>
+                            <%= content_tag :span, "Employee" %> • <%= content_tag :span do %>
+                                Department: <%= link_to(model_item.department.abbreviation, department_path(model_item.department), class: "link")%>
+                                <% end %>
+                        <% when @event_types %>
+                            <%= content_tag :span, "Event Type" %> • <%= content_tag :span, "Events of this Type: #{model_item.events.count}" %>
+                        <% when @events %>
+                            <%= content_tag :span, "Event" %> • 
+                                <%= content_tag :span do %>
+                                Organisation: <%= link_to(model_item.organisation.abbreviation, organisation_path(model_item.organisation), class: "link")%>
+                                <% end %>
+                        <% when @organisations %>
+                            <div class="inline border border-base-primary/10 w-4 h-4" style="background-color: <%= model_item.colour %>" >  </div>
+                            <%= content_tag :span, "Organisation" %> • <%= content_tag :span do %>
+                                Department:
+                                <%= link_to(
+                                    model_item.department_id.nil? ? "None" : Department.find(model_item.department_id).abbreviation,
+                                    model_item.department_id.nil? ? nil : department_path(model_item.department_id),
+                                    class: model_item.department_id.nil? ? "italic" : "link"
+                                    ) %>
+                                <% end %>
+                        <% when @reservations %>
+                            <%= content_tag :span do %>
+                                <% if model_item.approved? %>
+                                    <span class='material-symbols-outlined approved translate-y-0.5'>check</span>
+                                <% else %>
+                                    <span class='material-symbols-outlined pending translate-y-0.5'>hourglass</span>
+                                <% end %>
+                            <% end %>
+                            <%= content_tag :span, "Reservation" %> • 
+                                <%= content_tag :span do %>
+                                Event: <%= link_to(model_item.event.name, event_path(model_item.event), class: "link")%>
+                                <% end %>
+                        <% when @room_types %>
+                            <%= content_tag :span, "Room Type" %> • <%= content_tag :span, "Rooms of this Type: #{model_item.rooms.count}" %>
+                        <% when @rooms %>
+                            <%= content_tag :span, "Room" %> • 
+                                <%= content_tag :span do %>
+                                <%= link_to(model_item.building.name, building_path(model_item.building), class: "link") %>, <%= model_item.floor.ordinalize%> Floor
+                                <% end %>
+                                • 
+                                <%= content_tag :span do %>
+                                <%= link_to(model_item.room_type.name, room_type_path(model_item.room_type), class: "link")%>
+                                <% end %>
+                    <% end %>
+                <% end %>
+            <% end %>
+            <div class="item_options_cont flex flex-row gap-1 justify-end items-end w-3/10">
+                <%= link_to edit_model_path(model, model_item.id), class: "btn btn-neutral float-right" do %>
+                <span class='material-symbols-outlined'>edit</span> Edit
+            <% end %>
+            <%= link_to model_item, class: "btn btn-neutral float-right" do %>
+            <span class='material-symbols-outlined'>chevron_right</span> Show
+            <% end %>
+            <%= button_to model_item, method: :delete, data: {turbo_confirm: "Deletion of #{model_item.class.to_s.split(/(?=[A-Z])/).join(" ")} « #{model_item.name} » is irreversible. Proceed?"}, class: "delete-button" do %>
+            <span class='material-symbols-outlined'>delete</span> Delete
+            <% end %>
+            </div>
+            </div>
+            
+    <% end %>
+        <div class="list-row text-center flex items-center justify-center w-full">
+            <span class="text-base-content/50 italic">[Nothing follows]</span>
+        </div>
+</div>

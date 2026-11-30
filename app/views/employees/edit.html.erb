@@ -1,12 +1,2 @@
-<% content_for :title, "Editing employee" %>
-
-<h1>Editing employee</h1>
-
-<%= render "form", employee: @employee %>
-
-<br>
-
-<div>
-  <%= link_to "Show this employee", @employee %> |
-  <%= link_to "Back to employees", employees_path %>
-</div>
+<%= render template: 'layouts/inside', locals: {noncolumn: true} %>
+<%= render template: 'layouts/edit_menu', locals: {model: @employee} %>

@@ -52,7 +52,7 @@ class EventTypesController < ApplicationController
     @event_type.destroy!
 
     respond_to do |format|
-      format.html { redirect_to event_types_path, notice: "Event type was successfully destroyed.", status: :see_other }
+      format.html { redirect_to records_path, notice: "Event type was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
   end

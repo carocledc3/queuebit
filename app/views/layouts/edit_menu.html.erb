@@ -1,0 +1,46 @@
+<%#= render template: 'layouts/inside', locals: {noncolumn: true} %>
+<div class="w-1/2 flex flex-col justify-center items-center mx-auto gap-2">
+  <div class="show-header">
+    <% model_type = model.class.to_s %>
+    <% model_type_humanised = model_type.split(/(?=[A-Z])/).join(" ") %>
+    <% content_for :title, "Editing #{model_type_humanised}" %>
+  <span class="label">Editing <%= model_type_humanised %></span>
+  <h1 class="title"><%= model.name %></h1>
+  <%# < class="title"><%= @model.name %>
+</div>
+<div class="home-container flex flex-row gap-4 -mt-4 mb-8 w-full justify-self-center">
+        <div class="home-content events-list-cont w-full">
+<%= 
+case model_type
+  when "Building"
+    render "form", building: model
+  when "Department"
+    render "form", department: model
+  when "Employee"
+    render "form", employee: model
+  when "EventType"
+    render "form", event_type: model
+  when "Event"
+    render "form", event_type: model
+  when "Organisation"
+    render "form", organisation: model
+  when "Reservation"
+    render "form", reservation: model
+  when "RoomType"
+    render "form", room_type: model
+  when "Room"
+    render "form", room: model
+end
+  %>
+<div class="edit-buttons-cont flex justify-end">
+  <% if params[:from_dash] %>
+  <%= link_to "Back to Dashboard", dashboard_path, class: "btn btn-neutral" %>
+  <% elsif (params[:from_event] and params[:event_id].present?) %>
+  <%= link_to "Back to Event", event_path(params[:event_id]), class: "btn btn-neutral" %>
+  <% else %>
+  <%= link_to "Back to Records", records_path, class: "btn btn-neutral" %>
+  <% end %>
+</div>
+</div>
+</div>
+</div>

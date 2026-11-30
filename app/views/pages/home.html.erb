@@ -12,25 +12,30 @@
     <div class="reservations-view">
     </div>
     <div class="home-content">
-    <h1 class="title" >Events</h1>
-    <div class="room-changer">
-        <%= form_with(model: Room, id: "event-filter") do |form| %>
+    <h1 class="title" >Event Reservations</h1>
+    
+    <div class="room-filter-cont">
+        <%= form_with url: root_path(room_filter: :room_filter, start_date: params[:start_date]), method: :get do |form| %>
+        <div class="room-changer">
         <div class="room-changer-option" id="room-selector">
-            <%= form.label "Room", style: "display: block", class: "label" %>
+            <%= form.label"Room",class: "label" %>
             <div class="select">
-                <%= form.collection_select "selected_id", Room.where.not(room_type_id: 16).or(Room.where.not(room_type_id: 15)), :id, :name, onchange: 'this.form.submit()' %>
-            </div>
-        </div>
-        <div class="room-changer-option" id="org'-selector">
-            <%= form.label "Organisation", style: "display: block", class: "label" %>
-            <div class="select">
-                <%= form.collection_select "organisation_id", Organisation.all, :id, :name, :prompt => "[Any]", :onChange => tabarnak%>
+                <%= form.select :room_filter, options_from_collection_for_select(@rooms, "id", "name"), selected: params[:room_filter], :prompt => "[Any]" %>
             </div>
         </div>
         
+        <div class="btn btn-accent">
+        <%= form.submit "Filter" %>
+
+        </div>
+        <%= link_to "Clear Filters", root_path(start_date: params[:start_date]), class:"btn btn-neutral" %>
+        </div>
     <% end %>
     </div>
-    <div id="calendar" class="calendar-view">
+    
+        
+    
+    <div class="calendar-view">
         <%= week_calendar(events: @resv_list) do |date, resvs| %>
         <% end %>
         
@@ -48,5 +53,6 @@
     </div>
 </div>
 
-
-
+<script>
+    var roomFilter = document.getElementById("room_filter").value;
+</script>

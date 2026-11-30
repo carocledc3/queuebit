@@ -1,0 +1,5 @@
+Date::DATE_FORMATS[:time_only] = "%H %m"
+Date::DATE_FORMATS[:day_num] = "%e"
+Date::DATE_FORMATS[:month_short] = "%b"
+Date::DATE_FORMATS[:day_month] = "%e %b"
+Date::DATE_FORMATS[:rdisk] = "%a. %e %b %Y, %H:%M"

@@ -1,66 +1,75 @@
 <%= form_for(@event) do |form| %>
-  <% if event.errors.any? %>
-    <div class="text-warning">
-      <div class="text-xl"><%= pluralize(event.errors.count, "error") %> prohibited this event from being saved:</div>
+  <% if @event.errors.any? %>
+    <div cclass="text-error">
+      <div class="text-xl"><%= pluralize(@event.errors.count, "error") %> prohibited this event from being saved:</div>
       <ul>
-        <% event.errors.each do |error| %>
+        <% @event.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
       </ul>
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :name, style: "display: block" %>
-    <%= form.text_field :name %>
+  <div class="field fieldset">
+    <%= form.label :name, class: "label" %>
+    <%= form.text_field :name, class: "input" %>
   </div>
 
-  <div>
-    <%= form.label "Event Type", style: "display: block" %>
-    <%= form.collection_select :event_type_id, EventType.all, :id, :name %>
+  <div class="field fieldset">
+    <%= form.label "Event Type", class: "label" %>
+    <div class="select">
+      <%= form.collection_select :event_type_id, EventType.all, :id, :name %>
+    </div>
   </div>
 
-  <div>
-    <%= form.label :start_date, style: "display: block" %>
-    <%= form.date_field :start_date %>
+  <div class="field fieldset">
+    <%= form.label :start_date, class: "label" %>
+    <%= form.date_field :start_date, class: "input" %>
   </div>
 
-  <div>
-    <%= form.label :end_date, style: "display: block" %>
-    <%= form.date_field :end_date %>
+  <div class="field fieldset">
+    <%= form.label :end_date, class: "label" %>
+    <%= form.date_field :end_date, class: "input" %>
   </div>
 
-  <div>
-    <%= form.label "Organiser", style: "display: block" %>
-    <%= form.collection_select :organisation_id, Organisation.all, :id, :name %>
+  <div class="field fieldset">
+    <%= form.label "Organiser", class: "label" %>
+    <div class="select w-full">
+      <%= form.collection_select :organisation_id, Organisation.all, :id, :abbr_with_name, class: "w-full" %>
+    </div>
+    
   </div>
 
-  <div>
-    <%= form.label "Employee In-Charge of Event", style: "display: block" %>
-    <%= form.collection_select :employee_id, Employee.all, :id, :name %>
+  <div class="field fieldset">
+    <%= form.label "Employee In-Charge of Event", class: "label" %>
+    <div class="select w-full">
+      <%= form.collection_select :employee_id, Employee.all, :id, :name %>
+    </div>
   </div>
 
-  <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.textarea :description %>
+  <div class="field fieldset">
+    <%= form.label :description, class: "label" %>
+    <%= form.textarea :description, class: "textarea w-full"%>
   </div>
 
-    <div>
-    <%= form.label :sarf, "Upload SARF", style: "display: block" %>
-    <%= form.file_field :sarf, accept: "application/pdf*" %>
+    <div class="field fieldset">
+    <%= form.label :sarf, "Upload SARF", class: "label" %>
+    <%= form.file_field :sarf, accept: "application/pdf*", class: "file-input" %>
   </div>
 
-  <div>
-    <%= form.label :approved, style: "display: block" %>
-    <%= form.checkbox :approved %>
+  <div class="field fieldset">
+    <%= form.label :approved, class: "label" %>
+    <%= form.checkbox :approved, class: "approval_checkbox" %>
   </div>
 
   <%# NESTED FORM BELOW %>
     
 <%# END NESTED FORM %>
 
-  <div>
+  <div class="submit-cont flex justify-end">
+    <div class="btn btn-accent w-fit">
     <%= form.submit %>
+    </div>
   </div>
 
 

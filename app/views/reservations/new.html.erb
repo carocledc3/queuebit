@@ -1,15 +1,23 @@
-<% content_for :title, "New reservation" %>
+<% content_for :title, "New Reservation" %>
+<%= render template: 'layouts/inside', locals: {noncolumn: true} %>
+<div class="w-2/5 flex flex-col justify-center items-center mx-auto gap-2">
+  <div class="show-header">
+      <span class="label">Creation</span>
+      <h1 class="title">New Reservation</h1>
+      <span class="subtitle">For <%= content_tag :b, Event.find(params[:event_id]).name %></span>
+</div>
 
-<h1>New reservation</h1>
-
+<div class="home-container flex flex-row gap-4 -mt-4 mb-8 w-full">
+        <div class="home-content events-list-cont w-full"><% content_for :title, "Editing reservation" %>
 <%= render "form", reservation: @reservation, locals: {event_id: params[:event_id]} %>
 
-<br>
-
-<div>
-  <% if params[:from_event] and params[:event_id].present? %>
-    <%= link_to "Back to event", event_path(params[:event_id]) %>
+<div class="edit-buttons-cont grid-cols-1">
+  <% if :from_event %>
+  <%= link_to "Back to event", event_path(params[:event_id]), class: "btn btn-neutral" %>
   <% else %>
-    <%= link_to "Back to reservations", reservations_path %>
+  <%= link_to "Back to reservations", reservations_path, class: "btn btn-neutral" %>
   <% end %>
+</div>
+</div>
+</div>
 </div>

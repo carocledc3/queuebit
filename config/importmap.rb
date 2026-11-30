@@ -11,3 +11,5 @@ pin "@stimulus-components/rails-nested-form", to: "@stimulus-components--rails-n
 pin "@hotwired/stimulus-loading", to: "stimulus-loading.js"
 pin_all_from "app/javascript/controllers", under: "controllers"
 pin "@notus.sh/cocooned", to: "@notus.sh--cocooned.js" # @3.0.1
+pin "echarts", to: "echarts.min.js"
+pin "echarts/theme/dark", to: "echarts/theme/dark.js"

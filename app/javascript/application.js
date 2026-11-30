@@ -4,4 +4,5 @@ import "controllers"
 import "trix"
 import "@rails/actiontext"
 import Cocooned from '@notus.sh/cocooned'
-Cocooned.start()
+Cocooned.start()import "echarts"
+import "echarts/theme/dark"

@@ -1,0 +1,47 @@
+<%#= render template: 'layouts/inside', locals: {noncolumn: true} %>
+<div class="w-1/2 flex flex-col justify-center items-center mx-auto gap-2">
+  <div class="show-header">
+    <% @model_type = model.class.to_s %>
+    <% @model_type_humanised = model.class.to_s.split(/(?=[A-Z])/).join(" ") %>
+    <% content_for :title, "Showing #{@model_type_humanised}" %>
+  <span class="label">Showing <%= @model_type_humanised %></span>
+  <h1 class="title"><%= model.name %></h1>
+</div>
+<div class="home-container flex flex-row gap-4 -mt-4 mb-8 w-full justify-self-center">
+        <div class="home-content events-list-cont w-full">
+            <%= render model %>
+<%
+def edit_path(model)
+    case @model_type
+        when "Building"
+            edit_building_path(model, from_dash: params[:from_dash], from_records: params[:from_records])
+        when "Department"
+            edit_department_path(model, from_dash: params[:from_dash], from_records: params[:from_records])
+        when "Employee"
+            edit_employee_path(model, from_dash: params[:from_dash], from_records: params[:from_records])
+        when "EventType"
+            edit_event_type_path(model, from_dash: params[:from_dash], from_records: params[:from_records])
+        when "Event"
+            edit_event_path(model, from_dash: params[:from_dash], from_records: params[:from_records])
+        when "Organisation"
+            edit_organisation_path(model, from_dash: params[:from_dash], from_records: params[:from_records])
+        when "Reservation"
+            edit_reservation_path(model, from_dash: params[:from_dash], from_records: params[:from_records])
+        when "RoomType"
+            edit_room_type_path(model, from_dash: params[:from_dash], from_records: params[:from_records])
+        when "Room"
+            edit_room_path(model, from_dash: params[:from_dash], from_records: params[:from_records])
+    end
+end
+%>
+<div class="record-buttons-cont">
+    
+
+
+    <%= link_to "Edit #{@model_type_humanised}", edit_path(model), class: "btn btn-neutral" %>
+  <%= link_to "Back to Records", records_path, class: "btn btn-neutral" %>
+  <%= button_to "Delete #{@model_type_humanised}", model, method: :delete, class: "delete-button" %>
+  </div>
+</div>
+</div>
+</div>

@@ -1,6 +1,7 @@
 <%= render template: 'layouts/inside', locals: {noncolumn: true} %>
-<div class="w-5xl flex flex-col justify-center items-center mx-auto gap-2">
+<div class="w-6xl flex flex-col justify-center items-center mx-auto gap-2">
   <div class="show-header">
+  <p class="text-success"><%= notice %></p>
       <span class="label">Showing Event</span>
       <h1 class="title"><%= @event.name %></h1>
 
@@ -9,15 +10,15 @@
         <div class="home-content events-list-cont w-5/8">
 <div>
   <h1>Information</h1>
-  <%= render "pingas", event: @event %>
+  <%= render "event", event: @event %>
   
 
   <div class="record-buttons-cont">
     
-    <%= link_to "Edit this event", edit_event_path(@event, from_dash: params[:from_dash]), class: "btn btn-neutral" %>
+    <%= link_to "Edit this Event", edit_event_path(@event, from_dash: params[:from_dash]), class: "btn btn-neutral" %>
   <%= link_to :from_dash ? "Back to Dashboard" : (:from_records ? "Back to Dashboards" : "Back to Events"),
   :from_dash ? dashboard_path : (:from_records ? records_path : events_path), class: "btn btn-neutral" %>
-  <%= button_to "Delete event", @event, method: :delete, class: "delete-button" %>
+  <%= button_to "Delete Event", @event, method: :delete, class: "delete-button" %>
   </div>
   
 </div>
@@ -34,14 +35,26 @@
           <div class="resv-list-item">
             <div class="resv-info">
               <%= content_tag :b, resv.name %>
-              <%= content_tag :span, resv.room.name %>
+              <span>
+              <%= content_tag :span, resv.room.name %> • 
+              <% if resv.approved? %>
+                          <span class="approved">
+                            <span class="material-symbols-outlined">check_box</span> Approved
+                          </span>
+                        <% else %>
+                        <span class="pending">
+                          <span class="material-symbols-outlined">hourglass</span> Pending
+                        </span>
+                        <% end %>
+              </span>
+              
               <span class="resv-date">
                 <%= content_tag :span, "From", class: "opacity-75" %>
-                <%= content_tag :span, resv.reservation_start.strftime("%a., %e %b %Y, %H:%M") %>
+                <%= content_tag :span, resv.reservation_start.to_fs(:rdisk) %>
               </span>
               <span class="resv-date">
                 <%= content_tag :span, "To", class: "opacity-75" %>
-                <%= content_tag :span, resv.reservation_end.strftime("%a., %e %b %Y, %H:%M") %>
+                <%= content_tag :span, resv.reservation_end.to_fs(:rdisk) %>
               </span>
             </div>
             <%= link_to "Edit", edit_reservation_path(resv.id, from_event: true, event_id: @event.id), class: "btn btn-neutral w-fit" %>
@@ -53,7 +66,7 @@
         </div>
       <% end %>
     </div>
-  <%= link_to "New reservation", new_reservation_path(from_event: true, event_id: @event.id), class: "btn btn-accent" %>
+  <%= link_to "New Reservation", new_reservation_path(from_event: true, event_id: @event.id), class: "btn btn-accent" %>
 </div>
       </div>
 </div>

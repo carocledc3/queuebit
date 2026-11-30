@@ -25,7 +25,7 @@ class ReservationsController < ApplicationController
 
     respond_to do |format|
       if @reservation.save
-        format.html { redirect_to @reservation, notice: "Reservation was successfully created." }
+        format.html { redirect_to @reservation.event, notice: "Reservation was successfully created." }
         format.json { render :show, status: :created, location: @reservation }
         # Debug content
         puts "------ RESERVATION CREATED FOR #{@reservation.room.name} ------"
@@ -43,7 +43,7 @@ class ReservationsController < ApplicationController
   def update
     respond_to do |format|
       if @reservation.update(reservation_params)
-        format.html { redirect_to @reservation, notice: "Reservation was successfully updated.", status: :see_other }
+        format.html { redirect_to @reservation.event, notice: "Reservation was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @reservation }
       else
         format.html { render :edit, status: :unprocessable_content }
@@ -54,10 +54,11 @@ class ReservationsController < ApplicationController
 
   # DELETE /reservations/1 or /reservations/1.json
   def destroy
+    former_event = @reservation.event
     @reservation.destroy!
 
     respond_to do |format|
-      format.html { redirect_to reservations_path, notice: "Reservation was successfully destroyed.", status: :see_other }
+      format.html { redirect_to event_path(former_event.id), notice: "Reservation was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
   end
